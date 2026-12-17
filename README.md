@@ -1,1 +1,1 @@
-# 56034627_Mohammed-Isa_python_capstone_project
+An automated web testing framework for the Guru99 Bank application using Python, Selenium WebDriver, Pytest and Page Object Model (POM), featuring Excel-driven test data, cross-browser testing and HTML test reports.
