@@ -1,17 +1,81 @@
-# Guru99 Bank — SDET Bronze Capstone (Python)
+# Guru99 Bank – SDET Bronze Capstone Project (Python)
 
-Python adaptation of the Java-oriented capstone: Selenium, Pytest, Page Object Model, OpenPyXL and external configuration. All five specified tests are independent and use a fresh browser. TC04 and TC05 reuse the login fixture.
+## Project Overview
 
-## Setup (Windows)
-1. Install Python 3.10+ and Chrome or Edge. Open this folder in VS Code.
-2. In a terminal run `py -m venv .venv` then `.venv\Scripts\python.exe -m pip install -r requirements.txt`.
-3. Visit https://demo.guru99.com/V4/ and follow Steps To Generate Access. Submit your email manually and copy the generated credentials.
-4. Open testdata/TestData.xlsx and fill A2 (User ID) and B2 (Password). Save and close it. Never commit real credentials.
-5. Run `.venv\Scripts\python.exe -m pytest` from the project root.
-6. Open reports/report.html after execution.
+The objective of this capstone project is to develop an automation testing framework for the Guru99 Bank web application using Python, Selenium WebDriver and Pytest.
 
-For Edge: `.venv\Scripts\python.exe -m pytest --browser=edge --html=reports/edge.html`.
-For Chrome: `.venv\Scripts\python.exe -m pytest --browser=chrome --html=reports/chrome.html`.
-For only the first two tests: `.venv\Scripts\python.exe -m pytest -k "tc_01 or tc_02"`.
+The framework follows the Page Object Model (POM) design pattern and automates five test scenarios covering login functionality, page title validation and UI element verification.
 
-Selenium Manager handles driver resolution; internet access may be required. The default browser, URL, expected titles and timeout are in config.properties. If the live site changes, inspect its DOM and update the page object locators. No live execution or valid credentials are supplied with this project.
+Login credentials are retrieved from an external Excel file using OpenPyXL, while the application URL, browser type and expected page titles are maintained in a configuration file.
+
+## Test Cases
+
+| Test Case | Description |
+|---|---|
+| TC01 | Validate the login page title. |
+| TC02 | Verify the presence of User ID, Password, LOGIN and RESET elements. |
+| TC03 | Read credentials from Excel and validate successful login. |
+| TC04 | Validate the Manager homepage title. |
+| TC05 | Verify the presence of Manager and New Customer hyperlinks. |
+
+## Tools and Technologies
+
+- Python
+- Selenium WebDriver
+- Pytest
+- OpenPyXL
+- Page Object Model (POM)
+- Pytest HTML
+- PyCharm
+
+## Setup and Configuration
+
+1. Open the project in PyCharm.
+2. Configure the Python interpreter.
+3. Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Generate login credentials from https://demo.guru99.com/V4/.
+5. Enter the generated User ID and Password in `testdata/TestData.xlsx`.
+6. Configure the browser and application settings in `config.properties`.
+
+## Test Execution
+
+Execute all five test cases:
+
+```bash
+python -m pytest -v
+```
+
+Execute using Chrome:
+
+```bash
+python -m pytest -v --browser=chrome
+```
+
+Execute using Microsoft Edge:
+
+```bash
+python -m pytest -v --browser=edge
+```
+
+## Test Report
+
+Generate an HTML execution report:
+
+```bash
+python -m pytest --html=reports/report.html --self-contained-html
+```
+
+The generated report contains the test execution status, execution duration and failure details.
+
+## Framework Implementation
+
+All five test cases are independent and use a fresh browser session. TC04 and TC05 reuse the login fixture to avoid code duplication.
+
+Selenium Manager handles browser driver resolution, while Pytest fixtures manage browser initialization and termination.
+
+The framework supports both Chrome and Edge without requiring changes to the test scripts. Actual login credentials are not included in the repository for security reasons.
