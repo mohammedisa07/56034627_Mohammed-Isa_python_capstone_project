@@ -78,4 +78,4 @@ All five test cases are independent and use a fresh browser session. TC04 and TC
 
 Selenium Manager handles browser driver resolution, while Pytest fixtures manage browser initialization and termination.
 
-The framework supports both Chrome and Edge without requiring changes to the test scripts. Actual login credentials are not included in the repository for security reasons.
+The framework supports both Chrome and Edge without requiring changes to the test scripts.
